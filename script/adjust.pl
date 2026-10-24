@@ -9,7 +9,7 @@ use v5.44;
 
 field $field;
 
-ADJUST : params (%param) { $self->adjust( \$field, \%param ) };
+ADJUST : params (%param) { $self->adjust_param( \$field, \%param ) };
 
 package adjust::cli;
 

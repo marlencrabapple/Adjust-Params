@@ -1,5 +1,5 @@
 {
-   "abstract" : "It's new $module",
+   "abstract" : "Attempt at syntactic sugar for Object::Pad's ADJUST :param",
    "author" : [
       "Ian P Bradley <ian.bradley@studiocrabapple.com>"
    ],
@@ -42,17 +42,27 @@
       },
       "runtime" : {
          "requires" : {
-            "perl" : "5.008001"
-         }
-      },
-      "test" : {
-         "requires" : {
-            "Test::More" : "0.98"
+            "IO::Handle::Common" : "0.01_05",
+            "List::Util" : "0",
+            "Object::Pad" : "0",
+            "PadWalker" : "0",
+            "perl" : "v5.44.0"
          }
       }
    },
    "release_status" : "unstable",
-   "version" : "0.01",
+   "resources" : {
+      "bugtracker" : {
+         "web" : "https://github.com/marlencrabapple/Adjust-Params/issues"
+      },
+      "homepage" : "https://github.com/marlencrabapple/Adjust-Params",
+      "repository" : {
+         "type" : "git",
+         "url" : "https://github.com/marlencrabapple/Adjust-Params.git",
+         "web" : "https://github.com/marlencrabapple/Adjust-Params"
+      }
+   },
+   "version" : "0.01_03",
    "x_serialization_backend" : "JSON::PP version 4.16",
    "x_static_install" : 1
 }

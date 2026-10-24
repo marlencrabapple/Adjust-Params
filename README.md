@@ -1,11 +1,19 @@
-
+[![Actions Status](https://github.com/marlencrabapple/Adjust-Params/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/marlencrabapple/Adjust-Params/actions?workflow=test)
 # NAME
 
-Adjust::Params - It's new $module
+Adjust::Params - Attempt at syntactic sugar for Object::Pad's ADJUST :param
 
 # SYNOPSIS
 
-    use Adjust::Params;
+    class Foo :does(Adjust::Params);
+
+    field $name;
+    ...
+    field $name_x100;
+
+    ADJUST (%params) {
+      $self->adjust([\$name ...], \%params) # $field = 'value'
+    }
 
 # DESCRIPTION
 
