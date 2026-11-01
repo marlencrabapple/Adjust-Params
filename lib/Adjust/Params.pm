@@ -10,8 +10,9 @@ use builtin;
 use PadWalker 'var_name';
 use List::Util qw'first none';
 use IO::Handle::Common;
+use Const::Fast;
 
-our $VERSION = "0.01_03";
+our $VERSION = "0.01_06";
 
 use subs 'adjust';
 
@@ -19,33 +20,43 @@ sub refstr ($var) {
     reftype($var) // $var;
 }
 
-sub varname ( $fieldref, $up //= 1, %opt ) {
-    my $name = var_name( $up, $fieldref );
-    ( $name, ( $name =~ s/^\$//rg ) );
+sub varname ( $varref, $up //= 1, %opt ) {
+    my $name = var_name( $up, $varref );
+    const my $sigil => qr/^[\$\@\%\&\*]/;
+    ( $name, ( $name =~ s/$sigil//rg ) );
+}
+
+my method getcb ($opt) {
+    my $cb = false;
+
+    if (
+        my $k =
+        first {
+                 defined $$opt{$_}
+              && $$opt{$_}
+              && refstr( $$opt{$_} ) eq 'CODE'
+        } qw'adjust cb code'
+      )
+    {
+        $cb = $$opt{$k};
+    }
+
+    $cb;
 }
 
 method adjust_param( $fieldref, $param_href //= {}, %opt ) {
     my ( $name, $key ) = varname( $fieldref, ( $opt{up} // 1 ) + 1 );
 
-    if (
-        my $cb =
-        first { exists $opt{$_} && $opt{$_} && refstr $opt{$_} eq 'CODE' }
-        qw'adjust cb code'
-      )
-    {
+    if ( my $cb = getcb( $self, \%opt ) ) {
         $$fieldref = $cb->( $$param_href{$key} // $$fieldref );
     }
     else {
         $$fieldref = $$param_href{$key} // $$fieldref;
     }
-
-    dmsg $self, $fieldref, $param_href, $name, $key, \%opt;
 }
 
 method adjust_params ( $fieldref, $param, %opt ) {
-    if ( refstr($fieldref) eq 'HASH' ) {
-
-        # Run a separate callback per field
+    if ( refstr($fieldref) eq 'HASH' ) {    # Run a separate callback per field
         foreach my ( $fieldref, $cb ) (%$fieldref) {
             $self->adjust_param(
                 $fieldref, $param,
@@ -56,7 +67,7 @@ method adjust_params ( $fieldref, $param, %opt ) {
         }
     }
     elsif ( refstr($fieldref) eq 'ARRAY' )
-    {    # Run the same callback/adjustment on every field
+    {    # Run the same callback on every field
         foreach my $field (@$fieldref) {
             $self->adjust_param( $field, $param, up => 2, %opt );
         }

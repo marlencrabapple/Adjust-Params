@@ -42,7 +42,8 @@
       },
       "runtime" : {
          "requires" : {
-            "IO::Handle::Common" : "0.01_05",
+            "Const::Fast" : "0",
+            "IO::Handle::Common" : "0.01_06",
             "List::Util" : "0",
             "Object::Pad" : "0",
             "PadWalker" : "0",
@@ -62,7 +63,7 @@
          "web" : "https://github.com/marlencrabapple/Adjust-Params"
       }
    },
-   "version" : "0.01_03",
+   "version" : "0.01_06",
    "x_serialization_backend" : "JSON::PP version 4.16",
    "x_static_install" : 1
 }
