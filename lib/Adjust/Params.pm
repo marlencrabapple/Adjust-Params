@@ -48,7 +48,7 @@ method adjust_param( $fieldref, $param_href //= {}, %opt ) {
     my ( $name, $key ) = varname( $fieldref, ( $opt{up} // 1 ) + 1 );
 
     if ( my $cb = getcb( $self, \%opt ) ) {
-        $$fieldref = $cb->( $$param_href{$key} // $$fieldref );
+        $$fieldref = $cb->( $$param_href{$key} // $$fieldref ) // $$fieldref;
     }
     else {
         $$fieldref = $$param_href{$key} // $$fieldref;
@@ -72,6 +72,12 @@ method adjust_params ( $fieldref, $param, %opt ) {
             $self->adjust_param( $field, $param, up => 2, %opt );
         }
     }
+}
+
+method adjust {
+
+    my $classmop = Object::Pad::MOP::Class->for_caller;
+    dmsg $classmop;
 }
 
 # sub adjust ( $self, $param, : $opt, @fields ) {
@@ -99,7 +105,7 @@ method adjust_params ( $fieldref, $param, %opt ) {
 #     # }
 # }
 
-*adjust = \&adjust_params;
+# *adjust = \&adjust_params;
 
 __END__
 
