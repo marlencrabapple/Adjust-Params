@@ -4,13 +4,13 @@
       "Ian P Bradley <ian.bradley@studiocrabapple.com>"
    ],
    "dynamic_config" : 0,
-   "generated_by" : "Minilla/v3.1.29, CPAN::Meta::Converter version 2.150013",
+   "generated_by" : "Minilla/v3.3.2",
    "license" : [
       "perl_5"
    ],
    "meta-spec" : {
       "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
-      "version" : 2
+      "version" : "2"
    },
    "name" : "Adjust-Params",
    "no_index" : {
@@ -43,10 +43,11 @@
       "runtime" : {
          "requires" : {
             "Const::Fast" : "0",
-            "IO::Handle::Common" : "0.01_06",
+            "IO::Handle::Common" : "0.01_08",
             "List::Util" : "0",
             "Object::Pad" : "0",
             "PadWalker" : "0",
+            "meta" : "0",
             "perl" : "v5.44.0"
          }
       }

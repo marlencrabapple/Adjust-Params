@@ -1,18 +1,22 @@
 #!/usr/bin/env perl
 use Object::Pad ':experimental(:all)';
 
-package adjust;
+package Adjust::Me;
 
-class adjust : does(Adjust::Params);
+class Adjust::Me : does(Adjust::Params);
 
 use v5.44;
+
+use lexicals;
 use IO::Handle::Common;
 
 field $field;
 
-ADJUST : params (%param) {
-    $self->adjust_param( \$field, \%param );
-    $self
+ADJUST : params (:$field //= 'asdf', %params) {
+
+    my $adjust = $self->adjust;
+    dmsg $adjust;
+
 };
 
 package adjust::cli;
@@ -20,5 +24,5 @@ package adjust::cli;
 use v5.44;
 use IO::Handle::Common;
 
-my $adjust = adjust->new( field => 'value' );
+my $adjust = Adjust::Me->new( field => 'value', argv => \@ARGV );
 dmsg $adjust;

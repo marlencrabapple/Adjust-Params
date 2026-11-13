@@ -140,26 +140,6 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  IO-Handle-Common-0.01_4-TRIAL
-    pathname: C/CR/CRABAPP/IO-Handle-Common-0.01_4-TRIAL.tar.gz
-    provides:
-      IO::Handle::Common 0.01_4
-      IO::Handle::Common::Base undef
-      IO::Handle::Common::Handle undef
-    requirements:
-      Class::Exporter 0
-      Const::Fast 0
-      Data::Dumper::Names 0
-      Devel::StackTrace::WithLexicals 0
-      Devel::Trace 0
-      FileHandle 0
-      IO::Handle 0
-      List::Util 0
-      Module::Build::Tiny 0.034
-      Object::Pad 0
-      PadWalker 0
-      Path::Tiny 0
-      perl v5.40.0
   Module-Build-0.4234
     pathname: L/LE/LEONT/Module-Build-0.4234.tar.gz
     provides:
@@ -314,3 +294,11 @@ DISTRIBUTIONS
       File::ShareDir 1.00
       Module::Build 0.4004
       perl 5.016
+  meta-0.015
+    pathname: P/PE/PEVANS/meta-0.015.tar.gz
+    provides:
+      meta 0.015
+    requirements:
+      ExtUtils::CBuilder 0
+      Module::Build 0.4004
+      perl 5.014
